@@ -1,0 +1,160 @@
+---
+import { Phone, MessageCircle, MapPin, Clock, ShieldCheck, Store } from "lucide-astro";
+import { pharmacy } from "../data/pharmacy";
+
+const whatsappUrl = `https://wa.me/${pharmacy.whatsappNumber}?text=${encodeURIComponent(
+  pharmacy.whatsappPrefill
+)}`;
+
+const marqueeItems = [
+  "Prescription Medicines",
+  "Qualified Registered Pharmacist",
+  "Genuine Authorised Stock",
+  "Direct Call & WhatsApp Desk",
+  "Home Health Devices",
+  "Mother & Baby Essentials",
+  "Neighbourhood Care",
+];
+---
+
+<section
+  id="home"
+  class="relative overflow-hidden bg-stone-50 pt-3 pb-6 sm:pt-4 sm:pb-8 lg:pt-5"
+>
+  <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+      <!-- Left Content -->
+      <div class="lg:col-span-6">
+        <div
+          class="hero-stagger-1 inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-teal-800 shadow-2xs sm:text-sm"
+        >
+          <span class="relative flex h-2 w-2 text-emerald-500">
+            <span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-500"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          </span>
+          <span>{pharmacy.heroBadge}</span>
+        </div>
+
+        <h1 class="hero-stagger-2 mt-3.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-[2.5rem] lg:leading-tight">
+          {pharmacy.name}
+        </h1>
+
+        <p class="hero-stagger-3 mt-2 text-base font-semibold text-teal-700 sm:text-lg">
+          {pharmacy.tagline}
+        </p>
+
+        <p class="hero-stagger-3 mt-2.5 max-w-lg text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+          {pharmacy.description}
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="hero-stagger-4 mt-5 flex flex-wrap items-center gap-2.5">
+          <a
+            href={pharmacy.phoneHref}
+            class="btn-sheen inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+          >
+            <Phone class="h-4 w-4" aria-hidden="true" />
+            <span>Call {pharmacy.phoneDisplay}</span>
+          </a>
+
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-sheen inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+          >
+            <MessageCircle class="h-4 w-4" aria-hidden="true" />
+            <span>WhatsApp Us</span>
+          </a>
+
+          <a
+            href={pharmacy.mapDirectionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-teal-600 hover:text-teal-700 hover:shadow-sm"
+          >
+            <MapPin class="h-4 w-4 text-teal-700" aria-hidden="true" />
+            <span>Directions</span>
+          </a>
+        </div>
+
+        <!-- Quick Store Facts -->
+        <div class="hero-stagger-5 mt-5 grid grid-cols-1 gap-2.5 border-t border-slate-200 pt-4 sm:grid-cols-2">
+          <div class="flex items-start gap-3 rounded-xl p-2 transition-colors hover:bg-white">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-100 text-teal-700">
+              <Clock class="h-4 w-4" aria-hidden="true" />
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Store Hours
+              </p>
+              <p class="text-sm font-semibold text-slate-900">
+                {pharmacy.openingHours.days}
+              </p>
+              <p class="text-xs text-slate-600">{pharmacy.openingHours.hours}</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 rounded-xl p-2 transition-colors hover:bg-white">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-100 text-teal-700">
+              <ShieldCheck class="h-4 w-4" aria-hidden="true" />
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Pharmacist Supervision
+              </p>
+              <p class="text-sm font-semibold text-slate-900">
+                {pharmacy.pharmacist.name}
+              </p>
+              <p class="text-xs text-slate-600">{pharmacy.pharmacist.qualification}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 3D Tilt Shop Photo -->
+      <div class="hero-stagger-4 relative lg:col-span-6">
+        <div class="tilt-card relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-2.5 shadow-xl">
+          <div class="relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100">
+            <img
+              src={pharmacy.shopPhoto.src}
+              alt={pharmacy.shopPhoto.alt}
+              class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+              loading="eager"
+            />
+            <span
+              class="animate-float-slow absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-lg bg-slate-900/80 px-3 py-1.5 text-xs font-semibold text-white shadow-md backdrop-blur-md"
+            >
+              <Store class="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
+              <span>{pharmacy.shopPhoto.badge}</span>
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between gap-4 px-3 py-3">
+            <div>
+              <p class="text-sm font-bold text-slate-900">{pharmacy.owner.name}</p>
+              <p class="text-xs text-slate-600">{pharmacy.owner.role}</p>
+            </div>
+            <span class="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 ring-1 ring-teal-200/70">
+              {pharmacy.landmark}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Infinite Trust Marquee -->
+  <div class="marquee-wrapper relative mt-8 border-y border-slate-200 bg-white py-3 sm:mt-10">
+    <div class="animate-marquee items-center gap-8 text-xs font-semibold uppercase tracking-widest text-teal-800/80 sm:text-sm">
+      {
+        [...marqueeItems, ...marqueeItems].map((item) => (
+          <span class="flex items-center gap-8 whitespace-nowrap">
+            <span>{item}</span>
+            <span class="h-1.5 w-1.5 rounded-full bg-teal-600" aria-hidden="true" />
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</section>

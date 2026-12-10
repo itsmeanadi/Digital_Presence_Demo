@@ -1,0 +1,104 @@
+---
+import { Phone, MessageCircle, MapPin } from "lucide-astro";
+import { pharmacy } from "../data/pharmacy";
+
+const whatsappUrl = `https://wa.me/${pharmacy.whatsappNumber}?text=${encodeURIComponent(
+  pharmacy.whatsappPrefill
+)}`;
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-200 bg-slate-900 text-slate-300">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-3">
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-600 text-white"
+            aria-hidden="true"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="9.5" y="4" width="5" height="16" rx="1.2" />
+              <rect x="4" y="9.5" width="16" height="5" rx="1.2" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-base font-bold text-white">{pharmacy.name}</p>
+            <p class="text-xs text-teal-400">{pharmacy.shortName}</p>
+          </div>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-slate-400">
+          {pharmacy.tagline}. Visit us in-store for prescribed medicines and everyday healthcare essentials.
+        </p>
+      </div>
+
+      <!-- Contact & Quick Links -->
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white">
+          Contact &amp; Hours
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li class="flex items-start gap-2.5">
+            <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+            <span>
+              {pharmacy.addressLine1}, {pharmacy.addressLine2}, {pharmacy.cityStatePin}
+            </span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <Phone class="h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+            <a href={pharmacy.phoneHref} class="hover:text-white">
+              {pharmacy.phoneDisplay}
+            </a>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <MessageCircle class="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-white"
+            >
+              WhatsApp Store Desk
+            </a>
+          </li>
+          <li class="pt-1 text-xs text-slate-400">
+            {pharmacy.openingHours.days}: {pharmacy.openingHours.hours}
+          </li>
+        </ul>
+      </div>
+
+      <!-- Owner-Approved Licence & Pharmacist Info -->
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white">
+          Business &amp; Licence Info
+        </h3>
+        <dl class="mt-4 space-y-2 text-xs text-slate-400">
+          <div>
+            <dt class="font-semibold text-slate-300">Licence Holder</dt>
+            <dd>{pharmacy.licensing.holderName}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-300">Drug &amp; Cosmetic Licences</dt>
+            <dd>
+              Form 20: {pharmacy.licensing.form20No} • Form 21: {pharmacy.licensing.form21No}
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-300">Registered Pharmacist</dt>
+            <dd>
+              {pharmacy.pharmacist.name} ({pharmacy.pharmacist.qualification}) | {pharmacy.pharmacist.registrationNo}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row">
+      <p>&copy; {currentYear} {pharmacy.name}. All rights reserved.</p>
+      <p class="text-center sm:text-right">
+        Informational website only. Medicines are dispensed strictly in-store.
+      </p>
+    </div>
+  </div>
+</footer>
